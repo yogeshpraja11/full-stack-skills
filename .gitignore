@@ -1,0 +1,28 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Per-developer agent state — never commit
+.claude/settings.local.json
+.claude/quality-gate.local.sh
+.claude/session-state/
+.claude/agent-memory/
+.scratch/
+
+# Local tooling
+.codegraph/
+*.db
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Dependencies / build output (uncomment what applies once the app exists)
+# node_modules/
+# dist/
+# build/
+# coverage/
+# .turbo/
+# __pycache__/
+# .venv/
