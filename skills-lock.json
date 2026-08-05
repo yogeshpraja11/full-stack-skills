@@ -9,6 +9,24 @@
     "vendoring tool can verify it."
   ],
   "skills": {
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "vendoredSubtree": ".agents/skills/impeccable/",
+      "upstreamCommit": "ae5e95101a6979e7f7973a4ff57680b3c7adc1ec",
+      "upstreamVersion": "4.0.4",
+      "license": "Apache-2.0",
+      "computedHash": "a1ea82ce80f4db6f53757a84fc37b639fdc2354ca25e54a30ab6d45dcf944628",
+      "_note": [
+        "Vendored unmodified. Upstream ships the same .agents/skills/<name>/ layout this harness uses,",
+        "so the subtree drops in as-is — 153 files (SKILL.md, reference/, agents/, scripts/) plus LICENSE.",
+        "The rest of the upstream repo is per-harness duplicates (.claude/, .cursor/, .gemini/ …),",
+        "tests, and build tooling — deliberately not vendored.",
+        "Hooks and Live Mode are NOT installed: both write .claude/settings.json or start a local",
+        "server, so a human opts in. See reference/hooks.md and reference/live-setup.md."
+      ]
+    },
     "caveman": {
       "source": "mattpocock/skills",
       "sourceType": "github",
@@ -138,6 +156,15 @@
       "setup-matt-pocock-skills": {
         "origin": "mattpocock/skills",
         "adaptation": "added an 'already configured' preamble for this harness"
+      },
+      "taste-skill": {
+        "origin": "Leonxlnx/taste-skill",
+        "originPath": "skills/taste-skill/SKILL.md",
+        "upstreamCommit": "e988add20dab0fa97d7a76781c48961c8184288e",
+        "license": "MIT",
+        "computedHash": "48d6b8f9544da900ae5c57975dd0aa9145918a9a89d815d6c69de86391e4b48a",
+        "adaptation": "frontmatter name renamed design-taste-frontend -> taste-skill so the skill id matches its directory and invokes as /taste-skill. Body is verbatim upstream.",
+        "_note": "Upstream also ships companion skills (redesign, brandkit, minimalist, brutalist, soft, stitch, output, image-to-code, imagegen-*). Not vendored — taste-skill/SKILL.md is self-contained and does not reference them."
       },
       "to-spec": {
         "origin": "mattpocock/skills",

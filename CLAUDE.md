@@ -42,6 +42,29 @@ Both converge on `/to-spec`, so the story spine downstream is identical.
 | `/research` | Background agent investigates against primary sources, writes findings to a file |
 | `/prototype` | Throwaway artifact to answer a design question |
 
+### Frontend & design
+
+Two skills own UI/UX quality. They do **not** compete — pick by surface.
+
+| Skill | Use for | Shape |
+|---|---|---|
+| `/impeccable` | Product UI, app shells, dashboards, components, forms, onboarding, empty states — and any ongoing design craft | Stateful design system: 23 sub-commands, a detector CLI, live in-browser iteration. Writes `PRODUCT.md` + `DESIGN.md` |
+| `/taste-skill` | Landing pages, portfolios, marketing sites, one-shot redesigns | Single-pass anti-slop generator. No state, no setup. Explicitly **not** for dashboards, data tables, or multi-step product UI |
+
+Rules of engagement in this harness:
+
+- **Design work still rides the story spine.** These skills produce the UI *inside* `/story-impl`;
+  they do not replace `/story-authoring` or the `/story-review` gate.
+- **`/impeccable` needs one setup call per session** — `node .agents/skills/impeccable/scripts/context.mjs`
+  (add `--target <path>`), run from the project root. Do not rerun it.
+- **`/prototype` still owns "which direction?"** Use it to put 3 structurally different variants in
+  front of a human, then hand the winner to `/impeccable` or `/taste-skill` to build for real.
+- **Its hooks are not installed.** `/impeccable`'s pre-edit hook and Live Mode are opt-in; wiring
+  them touches `.claude/settings.json`, so a human does that. See
+  `.agents/skills/impeccable/reference/hooks.md` and `reference/live-setup.md`.
+- `PRODUCT.md` / `DESIGN.md` are **product truth** — they answer to `AGENTS.md §5` like any other
+  doc, and `DESIGN.md` changes that set a precedent still want an ADR.
+
 ### Engineering
 
 `/tdd` · `/diagnose` · `/triage` · `/zoom-out` · `/improve-codebase-architecture`

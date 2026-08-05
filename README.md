@@ -37,7 +37,7 @@ React repo, a Rails monolith, or a twelve-app Turborepo; fill in one config file
 | `CONTRIBUTING.md` | Branch → environment model, release and hotfix flow |
 | `SPEC.TEMPLATE.md` | Template for the spec that seeds a new project |
 | `docs/` | The knowledge base — see below |
-| `.agents/skills/` | The skills (harness workflow + engineering) |
+| `.agents/skills/` | The skills (harness workflow + planning + engineering + frontend design) |
 | `.claude/` | Hooks and settings for Claude Code |
 | `examples/reference-project/` | A frozen, fully filled-in harness from a real project — read it, then delete it |
 
@@ -87,10 +87,31 @@ easier. The harness grows from friction.
 - **Nothing is scaffolded ahead of a story.** Folders, CI, and infrastructure arrive when a story
   needs them.
 
+## Frontend design
+
+The harness has no opinion about your stack, but it does have one about UI quality. Two vendored
+design skills cover it, split by surface:
+
+| Skill | Surface | What it is |
+|---|---|---|
+| `/impeccable` | Product UI — dashboards, app shells, components, forms, onboarding | A design *system*: 23 sub-commands (`critique`, `audit`, `polish`, `animate`, `typeset`…), a deterministic anti-slop detector, optional Live Mode. Writes `PRODUCT.md` + `DESIGN.md` as durable design truth |
+| `/taste-skill` | Landing pages, portfolios, marketing sites, one-shot redesigns | A single-pass anti-slop generator. Reads the brief, states a design read, then builds. No state, no setup |
+
+Both slot into `/story-impl`; neither replaces `/story-authoring` or the `/story-review` gate.
+`/prototype` still answers *which direction* — these answer *make it good*. Full guidance:
+[`USAGE.md` § Frontend & design](./USAGE.md#frontend--design--the-agent-reaches-for-these-on-any-ui-work).
+
+> `/impeccable`'s pre-edit hook and Live Mode are **opt-in and deliberately not wired here** — both
+> touch `.claude/settings.json` or start a local server, so a human installs them. See
+> `.agents/skills/impeccable/reference/hooks.md` and `reference/live-setup.md`.
+
 ## Credits
 
 The engineering, planning, and discovery skills are vendored from
-[mattpocock/skills](https://github.com/mattpocock/skills). The harness workflow skills
+[mattpocock/skills](https://github.com/mattpocock/skills). The frontend design skills are vendored
+from [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) and
+[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT) — each keeps its upstream
+`LICENSE` alongside its `SKILL.md`. The harness workflow skills
 (`/harness-init`, `/epic-init`, `/story-*`, `/commit-proposal`, `/worktree`) and all the docs are
 this repo's own.
 
@@ -102,9 +123,12 @@ this repo's own.
 | `forked` | Vendored, then adapted for this harness | **Untracked on purpose** — a sync cannot clobber the adaptations |
 | `firstParty` | This repo's own | Never vendored |
 
-Four skills are forked: `to-spec` (writes to the requirements root, not `.scratch/`), plus
+Five skills are forked: `to-spec` (writes to the requirements root, not `.scratch/`);
 `grill-with-docs`, `domain-modeling`, and `setup-matt-pocock-skills` (ADR root repointed to
-`docs/decisions/`). Re-check those against upstream by hand.
+`docs/decisions/`); and `taste-skill` (frontmatter renamed from `design-taste-frontend` so the
+skill id matches its directory — body verbatim). Re-check those against upstream by hand.
+
+`impeccable` is tracked unmodified in `skills`, pinned to an upstream commit and skill version.
 
 Entries with `computedHash: null` were added by hand and need a re-lock before the vendoring tool
 can verify them.

@@ -307,6 +307,58 @@ starts one of two ways** — see [§3.2](#32-choosing-a-start-flow) for how to c
 > `/wayfinder` drives `/grilling`, `/domain-modeling`, `/research`, and `/prototype` itself — one
 > ticket per session. You don't normally invoke those four directly during flow B.
 
+### Frontend & design — the agent reaches for these on any UI work
+
+Two vendored design skills. They split by **surface**, not by quality bar — both aim at the same
+"does not look AI-generated" outcome.
+
+| Skill | Invoked by | You type it when | Produces |
+|---|---|---|---|
+| `/impeccable` | **AI**, often | Product UI, app shells, dashboards, components, forms, onboarding — or any refine/critique/audit pass on existing UI | Designed + built UI, plus `PRODUCT.md` / `DESIGN.md` as durable design truth |
+| `/taste-skill` | AI / human | A landing page, portfolio, marketing site, or a one-shot redesign | A single-pass, non-templated frontend. No state, no setup |
+
+**Choosing between them.** `/taste-skill` says so itself: *not dashboards, not data tables, not
+multi-step product UI*. That's the line. Marketing surface → `/taste-skill`. Anything a logged-in
+user operates → `/impeccable`.
+
+**`/impeccable` is a system, not a prompt.** It carries 23 sub-commands you invoke as
+`/impeccable <command> [target]`:
+
+| Category | Commands |
+|---|---|
+| Build | `shape` · `init` · `document` · `extract` |
+| Evaluate | `critique` · `audit` |
+| Refine | `polish` · `bolder` · `quieter` · `distill` · `harden` · `onboard` |
+| Enhance | `animate` · `colorize` · `typeset` · `layout` · `delight` · `overdrive` |
+| Fix | `clarify` · `optimize` · `adapt` · `visualize` · `doctor` |
+
+Run once per session before the first design task, from the project root:
+
+```bash
+node .agents/skills/impeccable/scripts/context.mjs --target src/routes/dashboard.tsx
+```
+
+Two `/impeccable` features are **opt-in and not wired here**, because both write to
+`.claude/settings.json` or start a local server — a human's call, not an agent's:
+
+- **Pre-edit hook** — blocks AI-slop patterns before the edit lands. See
+  `.agents/skills/impeccable/reference/hooks.md`.
+- **Live Mode** — iterate on elements in a real browser. See `reference/live-setup.md`. Needs
+  Node ≥ 20 and a running dev server.
+
+**How they sit in the spine.** Design skills are *implementation-stage* tools:
+
+```text
+/prototype        →  which direction?  (3 structurally different variants, human picks)
+   ↓
+/story-impl       →  build it
+   └─ /impeccable or /taste-skill   →  make it good
+   ↓
+/story-review     →  the gate  (add /impeccable audit + critique as evidence)
+```
+
+They don't replace `/story-authoring`, and they never mark a story Done.
+
 ### Engineering — the agent usually reaches for these
 
 | Skill | Invoked by | Fires when |

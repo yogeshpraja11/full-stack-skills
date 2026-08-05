@@ -27,6 +27,8 @@ Read the doc that owns the concern. Do not re-derive what a doc already states.
 | System topology, layering, boundaries | `docs/ARCHITECTURE.md` |
 | Where new code goes | `docs/guides/folder-structure.md` |
 | Implementation style & rules | `docs/guides/coding-standards.md` |
+| Frontend UI/UX — how a surface should look and behave | `CLAUDE.md § Frontend & design` → `/impeccable` (product UI) · `/taste-skill` (landing/portfolio) |
+| This project's committed visual world | `DESIGN.md` (+ `PRODUCT.md` for product truth), written by `/impeccable` |
 | Allowed libraries / adding a dependency | `docs/guides/tech-stack.md` |
 | Repo commands / local setup | `docs/guides/commands.md` |
 | DB migrations, seeds, contract regeneration | `docs/guides/migration.md` |
@@ -152,6 +154,7 @@ Every doc carries a header: `> Tier: … · Owner: … · Update when: …`.
 | a shared package or cross-cutting module | the technical-design doc for it + `docs/ARCHITECTURE.md` |
 | a feature contract or flow | the feature's technical-design doc (+ an ADR if it sets a precedent) |
 | a domain term | the relevant `CONTEXT.md`; `CONTEXT-MAP.md` only when contexts or cross-context naming change |
+| design tokens, type scale, palette, or motion rules | `DESIGN.md` (via `/impeccable`) — never hand-drift tokens in component files |
 | project scope | `README.md` |
 | scopes, commands, paths, branch model | `harness.config.md` |
 | an architectural decision | add a **new** ADR (never edit an accepted one) and link it from the affected doc |
